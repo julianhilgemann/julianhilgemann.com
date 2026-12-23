@@ -136,7 +136,7 @@
 }
 
 .klaro .cookie-modal .cm-modal .cm-header {
-  padding: 28px 64px 20px 28px !important;
+  padding: 28px 68px 20px 28px !important;
   border-bottom: 1px solid var(--line-subtle) !important;
 }
 
@@ -189,7 +189,7 @@
     padding-right: 20px !important;
   }
   .klaro .cookie-modal .cm-modal .cm-header {
-    padding-right: 56px !important;
+    padding-right: 64px !important;
   }
   /* "Datenschutzeinstellungen" is one long word */
   .klaro .cookie-modal .cm-modal .cm-header h1 {
@@ -210,10 +210,10 @@
 
 /* Close button */
 .klaro .cookie-modal .cm-modal .hide {
-  top: 18px !important;
-  right: 18px !important;
-  width: 36px;
-  height: 36px;
+  top: 14px !important;
+  right: 14px !important;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: 9999px;
@@ -311,6 +311,11 @@
 .klaro .cookie-modal a {
   color: rgb(var(--color-info)) !important;
   text-decoration: none !important;
+}
+
+/* The notice's "Settings" link: a 28px target instead of one line of text. */
+.klaro .cookie-notice a.cn-learn-more {
+  padding-block: 4px !important;
 }
 
 /* "↓ 1 service" disclosure under a purpose */

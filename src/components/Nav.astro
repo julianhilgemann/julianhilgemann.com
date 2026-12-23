@@ -45,13 +45,14 @@ const isActive = (href: string) => {
         </div>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center shrink-0 relative z-50">
+        <nav aria-label="Main" class="hidden md:flex items-center shrink-0 relative z-50">
             {
                 navItems.map((item, i) => (
                     <>
                         {i > 0 && <span class="w-px h-3 bg-line block mx-3 lg:mx-5" aria-hidden="true" />}
                         <a
                             href={item.href}
+                            aria-current={isActive(item.href) ? "page" : undefined}
                             class:list={[
                                 "text-sm font-medium transition-colors",
                                 isActive(item.href) ? "text-primary" : "text-ink-strong hover:text-primary",
@@ -67,13 +68,14 @@ const isActive = (href: string) => {
         <!-- Right Side: Lang & Desktop Contact & Mobile Toggle -->
         <div class="flex flex-1 justify-end items-center gap-4 z-50">
             <!-- Desktop Contact CTA -->
-            <a
-                href="#"
+            <button
+                type="button"
+                aria-haspopup="dialog"
                 class="btn btn-primary btn-sm orbit-ring hidden md:inline-flex whitespace-nowrap js-open-contact"
                 data-location="header-cta"
             >
                 {contactText}
-            </a>
+            </button>
 
             <!-- Mobile Menu Toggle Button -->
             <button
@@ -102,6 +104,7 @@ const isActive = (href: string) => {
                     navItems.map((item, i) => (
                         <a
                             href={item.href}
+                            aria-current={isActive(item.href) ? "page" : undefined}
                             style={`--i: ${i}`}
                             class:list={[
                                 "mobile-item text-2xl font-medium text-center",
@@ -118,13 +121,14 @@ const isActive = (href: string) => {
                 <hr class="mobile-item border-line w-full my-2" style={`--i: ${navItems.length}`} />
 
                 <div class="mobile-item flex flex-col items-center gap-4 w-full" style={`--i: ${navItems.length + 1}`}>
-                    <a
-                        href="#"
+                    <button
+                        type="button"
+                        aria-haspopup="dialog"
                         class="btn btn-primary btn-lg w-full text-lg js-open-contact"
                         data-location="mobile-menu-cta"
                     >
                         {contactText}
-                    </a>
+                    </button>
                 </div>
             </nav>
         </div>
@@ -147,6 +151,9 @@ const isActive = (href: string) => {
             toggle.setAttribute("aria-expanded", String(open));
             toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
             document.body.style.overflow = open ? "hidden" : "";
+            // The page under the menu leaves the tab order, or Tab walks out
+            // of the last link into content nobody can see.
+            document.querySelectorAll<HTMLElement>("main, body > footer").forEach((el) => (el.inert = open));
         };
 
         toggle.addEventListener("click", (e) => {
@@ -168,9 +175,15 @@ const isActive = (href: string) => {
             }
         });
 
-        // Following a link closes the menu; the contact link's dialog
-        // (ContactModal.astro) opens over it as it goes.
-        menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+        // Following a link closes the menu; the action button's dialog opens
+        // over it as it goes. Focus moves to the toggle first, so that is
+        // where the dialog returns it: the button itself is hidden by then.
+        menu.querySelectorAll("a, button").forEach((item) =>
+            item.addEventListener("click", () => {
+                setOpen(false);
+                toggle.focus({ preventScroll: true });
+            }),
+        );
 
         // Widening past the phone layout hides the toggle, so never leave the
         // page scroll-locked behind a menu nobody can close.

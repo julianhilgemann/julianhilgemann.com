@@ -38,7 +38,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -186,3 +186,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<ContactModal />
 	</body>
 </html>
+
+<script>
+	import "../scripts/cookie-dialog";
+</script>

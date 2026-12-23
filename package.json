@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && npm run build:llms",
+    "images": "node scripts/responsive-images.mjs",
     "build:llms": "node scripts/generate-llms.mjs",
     "preview": "astro preview",
     "astro": "astro"

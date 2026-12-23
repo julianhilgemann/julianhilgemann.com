@@ -5,6 +5,7 @@ import Layout from "../layouts/Layout.astro";
 const layers = [
   {
     id: "foundation",
+    code: "RAW",
     label: "FOUNDATION",
     title: "1.0 // FOUNDATION_LAYER",
     specs: [
@@ -15,6 +16,7 @@ const layers = [
   },
   {
     id: "logic",
+    code: "CLN",
     label: "LOGIC",
     title: "2.0 // LOGIC_LAYER",
     specs: [
@@ -25,6 +27,7 @@ const layers = [
   },
   {
     id: "intelligence",
+    code: "MDL",
     label: "INTELLIGENCE",
     title: "3.0 // INTELLIGENCE_LAYER",
     specs: [
@@ -35,6 +38,7 @@ const layers = [
   },
   {
     id: "interface",
+    code: "VIU",
     label: "INTERFACE",
     title: "4.0 // INTERFACE_LAYER",
     specs: [
@@ -47,18 +51,11 @@ const layers = [
 ---
 
 <Layout title="Page Engine | Architecture" fullWidth={true}>
-  <!-- 
-    Main Wrapper: 
-    - Uses negative margin to pull background up behind the fixed header 
-  -->
-  <div class="bg-background min-h-[100svh] w-full -mt-24 pt-24 md:pt-32 text-ink-muted font-sans font-light relative overflow-x-hidden">
+  <!-- No overflow clipping here: it would make this the scroll container and
+       stop the diagram from sticking. -->
+  <div class="min-h-[100svh] w-full md:pt-8 text-ink-muted font-sans font-light relative">
     
-    <!-- Background grid effect (optional technical texture) -->
-    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none" 
-         style="background-image: linear-gradient(rgb(var(--color-contrast) / 0.2) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--color-contrast) / 0.2) 1px, transparent 1px); background-size: 40px 40px;">
-    </div>
-
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12">
+    <div class="page-container relative grid grid-cols-1 md:grid-cols-12 gap-12">
       
       <!-- LEFT COLUMN: Sticky Diagram -->
       <aside class="hidden md:block md:col-span-4 lg:col-span-3 h-[calc(100svh-var(--space-nav))] sticky top-nav">
@@ -72,32 +69,28 @@ const layers = [
              <div id="packet" class="absolute left-[11px] w-[2px] h-12 bg-gradient-to-b from-transparent via-primary to-transparent -z-10 transition-transform ease-linear"></div>
 
             {layers.map((layer, index) => (
-              <div class="diagram-node group flex items-center gap-4 py-8 opacity-40 transition-opacity duration-slow" data-target={layer.id}>
+              <div class="diagram-node group flex items-center gap-4 py-8" data-target={layer.id}>
                 <!-- Node Dot -->
-                <div class="w-[24px] h-[24px] rounded-full border border-line-strong bg-background flex items-center justify-center relative z-10 group-[.active]:border-primary group-[.active]:shadow-[0_0_15px_rgb(var(--color-primary)/0.5)] transition">
+                <div class="w-[24px] h-[24px] rounded-full border border-line-strong bg-background flex items-center justify-center relative z-10 group-[.active]:border-primary transition">
                   <div class="w-1.5 h-1.5 rounded-full bg-ink-muted group-[.active]:bg-primary"></div>
                 </div>
                 <!-- Label -->
-                <span class="font-mono text-xs tracking-widest uppercase items-center flex gap-2">
-                   { layer.id === 'foundation' && '[RAW]' }
-                   { layer.id === 'logic' && '[CLN]' }
-                   { layer.id === 'intelligence' && '[MDL]' }
-                   { layer.id === 'interface' && '[VIU]' }
-                   <span class="hidden lg:inline group-[.active]:text-ink-strong">{layer.label}</span>
+                <span class="font-mono text-xs tracking-wider uppercase items-center flex gap-2 transition-colors group-[.active]:text-ink-strong">
+                   [{layer.code}]
+                   <span class="hidden lg:inline">{layer.label}</span>
                 </span>
               </div>
             ))}
           </div>
 
           <!-- AI Accelerator HUD -->
-          <div class="mt-auto rounded-control border border-dashed border-line-strong p-4 bg-wash backdrop-blur-sm relative overflow-hidden group">
-            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-contrast/5 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
+          <div class="mt-auto rounded-control border border-dashed border-line-strong p-4 bg-wash">
              <div class="flex items-center gap-3 mb-2">
-                <div class="w-2 h-2 rounded-full bg-info animate-pulse"></div>
-                <span class="font-mono text-[10px] text-info uppercase tracking-widest">System Online</span>
+                <div class="w-2 h-2 rounded-full bg-info"></div>
+                <span class="font-mono text-xs text-info uppercase tracking-wider">System Online</span>
              </div>
              <div class="font-mono text-xs text-ink-strong">
-                ⚡ AI-Augmented<br/>Workflow Active
+                AI-Augmented<br/>Workflow Active
              </div>
           </div>
 
@@ -105,11 +98,11 @@ const layers = [
       </aside>
 
       <!-- RIGHT COLUMN: Scrollable Specs -->
-      <main class="col-span-1 md:col-span-8 lg:col-span-9 flex flex-col gap-32 pb-40 pt-8">
+      <div class="col-span-1 md:col-span-8 lg:col-span-9 flex flex-col gap-32 pb-40 pt-8">
         
         <!-- Page Title -->
         <header class="mb-12">
-          <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-ink-strong mb-4">SYSTEM ARCHITECTURE</h1>
+          <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-ink-strong mb-4">SYSTEM ARCHITECTURE</h1>
           <p class="text-xl text-ink-muted max-w-measure font-light">
             Blueprinting the decision engine. From raw signal ingestion to predictive strategy execution.
           </p>
@@ -120,7 +113,7 @@ const layers = [
              {layers.map((layer) => (
                <div class="flex flex-col items-center gap-2">
                  <div class="w-3 h-3 rounded-full bg-line-strong mobile-node" id={`mobile-node-${layer.id}`}></div>
-                 <span class="font-mono text-[10px] text-ink-faint">{layer.label.substring(0,3)}</span>
+                 <span class="font-mono text-xs text-ink-faint">{layer.code}</span>
                </div>
              ))}
         </div>
@@ -158,15 +151,14 @@ const layers = [
 
         <!-- Closing CTA -->
         <section class="mt-20 border-t border-line pt-20">
-           <div class="font-mono text-sm text-primary mb-4">05.0 // DEPLOYMENT</div>
-           <h3 class="text-3xl font-bold text-ink-strong mb-8">Ready to initiate?</h3>
-           <a href="#" class="btn btn-solid js-open-contact" data-location="page-engine-cta">
+           <h2 class="text-3xl font-bold text-ink-strong mb-8">Ready to initiate?</h2>
+           <button type="button" aria-haspopup="dialog" class="btn btn-solid js-open-contact" data-location="page-engine-cta">
               START PROJECT sequence
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-           </a>
+           </button>
         </section>
 
-      </main>
+      </div>
     </div>
   </div>
 </Layout>
@@ -183,8 +175,7 @@ const layers = [
      const updateActiveState = (id: string) => {
         // Reset
         nodes.forEach(n => {
-            n.classList.remove('active'); 
-            if (n instanceof HTMLElement) n.style.opacity = '0.4';
+            n.classList.remove('active');
         });
         mobileNodes.forEach(n => n.classList.remove('!bg-primary'));
 
@@ -192,7 +183,6 @@ const layers = [
         const activeNode = document.querySelector(`.diagram-node[data-target="${id}"]`);
         if (activeNode && activeNode instanceof HTMLElement) {
             activeNode.classList.add('active');
-            activeNode.style.opacity = '1';
             
             // Move packet
             if (activeNode.parentElement) {
@@ -222,13 +212,3 @@ const layers = [
      sections.forEach(section => observer.observe(section));
   });
 </script>
-
-<style>
-  /* Custom utility for the shimmer animation */
-  @keyframes shimmer {
-    100% { transform: translateX(100%); }
-  }
-  .animate-shimmer {
-    animation: shimmer 2s infinite;
-  }
-  </style>

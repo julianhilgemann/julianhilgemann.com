@@ -6,9 +6,9 @@ Projects
 
 ## Now building
 
-Live in the browser
-
 ### Liquiplan
+
+Live in the browser
 
 A planner for fixed-term deposits that answers one question: how long will the money last, and which deposits, bought when, make it last longest?
 

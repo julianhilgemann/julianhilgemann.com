@@ -36,7 +36,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                     {t.intro.heading}<br />
                     <span class="text-primary">{t.intro.headingAccent}</span>
                 </h1>
-                <div class="text-base md:text-lg text-ink-muted mt-6 space-y-4 leading-relaxed">
+                <div class="max-w-measure text-base md:text-xl text-ink-muted mt-6 space-y-4 leading-relaxed md:leading-relaxed">
                     {t.intro.body.map((p) => <p>{p}</p>)}
                 </div>
                 <p class="mt-6 text-sm font-medium text-ink italic">
@@ -53,22 +53,22 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                 <!-- 1 · Foundation -->
                 <div class="card">
                     <div class="mb-6">
-                        <h3 class="text-lg font-bold text-ink-strong">{t.sections.foundation.title}</h3>
+                        <h2 class="text-lg font-bold text-ink-strong">{t.sections.foundation.title}</h2>
                         <p class="text-sm text-ink-muted mt-1">{t.sections.foundation.hint}</p>
                     </div>
 
-                    <div class="rounded-control bg-wash-subtle border border-line-subtle p-4 mb-6">
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="min-w-0">
-                                <p class="text-sm font-semibold text-ink-strong">{t.items.foundation.label}</p>
-                                <ul class="mt-2 space-y-1">
-                                    {t.items.foundation.includes.map((i) => (
-                                        <li class="text-xs text-ink-muted leading-relaxed">{i}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <span class="shrink-0 text-sm font-semibold text-ink-strong tabular-nums">{fmt(cfg.base.price)}</span>
+                    <!-- Always part of the scope, so a plain row: in a box it
+                         read as one more option to pick. -->
+                    <div class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-line-subtle">
+                        <div class="min-w-0">
+                            <p class="text-sm font-semibold text-ink-strong">{t.items.foundation.label}</p>
+                            <ul class="mt-2 space-y-1">
+                                {t.items.foundation.includes.map((i) => (
+                                    <li class="text-xs text-ink-muted leading-relaxed">{i}</li>
+                                ))}
+                            </ul>
                         </div>
+                        <span class="shrink-0 text-sm font-semibold text-ink-strong tabular-nums">{fmt(cfg.base.price)}</span>
                     </div>
 
                     <p class="text-sm font-semibold text-ink-strong mb-1">{t.controls.sourcesLabel}</p>
@@ -94,7 +94,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                 <!-- 2 · Output -->
                 <div class="card">
                     <div class="mb-6">
-                        <h3 class="text-lg font-bold text-ink-strong">{t.sections.output.title}</h3>
+                        <h2 class="text-lg font-bold text-ink-strong">{t.sections.output.title}</h2>
                         <p class="text-sm text-ink-muted mt-1">{t.sections.output.hint}</p>
                     </div>
                     <p class="text-xs text-ink-muted mb-4">{t.controls.pagesHint}</p>
@@ -119,7 +119,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                 <!-- 3 · Data layer -->
                 <div class="card">
                     <div class="mb-6">
-                        <h3 class="text-lg font-bold text-ink-strong">{t.sections.dataLayer.title}</h3>
+                        <h2 class="text-lg font-bold text-ink-strong">{t.sections.dataLayer.title}</h2>
                         <p class="text-sm text-ink-muted mt-1">{t.sections.dataLayer.hint}</p>
                     </div>
 
@@ -166,29 +166,29 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                 <!-- 4 · Extras -->
                 <div class="card">
                     <div class="mb-6">
-                        <h3 class="text-lg font-bold text-ink-strong">{t.sections.extras.title}</h3>
+                        <h2 class="text-lg font-bold text-ink-strong">{t.sections.extras.title}</h2>
                         <p class="text-sm text-ink-muted mt-1">{t.sections.extras.hint}</p>
                     </div>
 
-                    <!-- AI readiness: free, but its list value must stay visible -->
-                    <div class="rounded-control border border-primary/30 bg-primary/[0.06] p-4 mb-6">
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="min-w-0">
-                                <p class="text-sm font-semibold text-ink-strong">
-                                    {t.items.aiReadiness.label}
-                                    <span class="badge badge-solid ml-2 align-middle">{aiCfg.badge}</span>
-                                </p>
-                                <ul class="mt-2 space-y-1">
-                                    {t.items.aiReadiness.includes.map((i) => (
-                                        <li class="text-xs text-ink-muted leading-relaxed">{i}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <span class="shrink-0 text-right">
-                                <s class="block text-xs text-ink-muted/70 tabular-nums">{fmt(aiCfg.listValue!)}</s>
-                                <span class="block text-sm font-bold text-primary tabular-nums">{fmt(0)}</span>
-                            </span>
+                    <!-- AI readiness: free, but its list value must stay visible.
+                         A plain row like the foundation above; tinted and outlined
+                         it looked exactly like a selected option. -->
+                    <div class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-line-subtle">
+                        <div class="min-w-0">
+                            <p class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-semibold text-ink-strong">
+                                {t.items.aiReadiness.label}
+                                <span class="badge badge-solid">{aiCfg.badge}</span>
+                            </p>
+                            <ul class="mt-2 space-y-1">
+                                {t.items.aiReadiness.includes.map((i) => (
+                                    <li class="text-xs text-ink-muted leading-relaxed">{i}</li>
+                                ))}
+                            </ul>
                         </div>
+                        <span class="shrink-0 text-right">
+                            <s class="block text-xs text-ink-muted tabular-nums">{fmt(aiCfg.listValue!)}</s>
+                            <span class="block text-sm font-bold text-primary tabular-nums">{fmt(0)}</span>
+                        </span>
                     </div>
 
                     <fieldset>
@@ -273,26 +273,30 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                  to the visible area and scrolls internally when it overflows. -->
             <div
                 id="pricing-result"
+                tabindex="-1"
                 class="card lg:sticky lg:top-24 scroll-mt-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto panel-scroll"
             >
                 <!-- Badge pinned to the header row: anchored to the number it
                      would drift left and right every time the total changes. -->
                 <div class="flex items-center justify-between gap-3">
-                    <p class="stat-label">{t.result.totalLabel}</p>
+                    <h2 class="stat-label">{t.result.totalLabel}</h2>
                     <span class="badge shrink-0">{t.result.estimateBadge}</span>
                 </div>
                 <p class="text-4xl md:text-5xl font-bold text-ink-strong mt-2 tabular-nums" data-total>—</p>
+                <!-- The total counts up as it changes, which a screen reader would
+                     read digit by digit; it hears the settled figure here. -->
+                <p class="sr-only" role="status" data-announce></p>
                 <p class="text-xs text-ink-muted mt-1">{t.result.oneTime} · {t.result.vat}</p>
 
                 <!-- Stacked bar -->
-                <h4 class="text-sm font-semibold text-ink-strong mt-8 mb-3">{t.chart.heading}</h4>
+                <h3 class="text-sm font-semibold text-ink-strong mt-8 mb-3">{t.chart.heading}</h3>
                 <div class="viz-root">
                     <div class="flex gap-[6px] h-6 w-full" data-bar role="img" aria-label={t.chart.heading}></div>
                 </div>
                 <div class="mt-2 h-4 text-xs text-ink-muted" data-bar-hint aria-live="polite"></div>
 
                 <!-- Legend: the primary interaction, not a hover-only affordance -->
-                <h4 class="text-sm font-semibold text-ink-strong mt-5 mb-2">{t.chart.legendHeading}</h4>
+                <h3 class="text-sm font-semibold text-ink-strong mt-5 mb-2">{t.chart.legendHeading}</h3>
                 <div data-legend class="space-y-1"></div>
 
                 <div data-free class="mt-5 pt-4 border-t border-line"></div>
@@ -331,12 +335,12 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
 
         <!-- Always-included standards (absorbed from the retired IncludedGrid) -->
         <div class="mt-16 pt-12 border-t border-line-subtle">
-            <h3 class="text-h3 text-ink-strong">{t.alwaysIncluded.heading}</h3>
+            <h2 class="text-h3 text-ink-strong">{t.alwaysIncluded.heading}</h2>
             <p class="text-sm text-ink-muted mt-2 max-w-2xl">{t.alwaysIncluded.sub}</p>
             <div class="grid md:grid-cols-2 gap-grid mt-8">
                 {t.alwaysIncluded.groups.map((g) => (
                     <div class="card">
-                        <h4 class="font-bold text-ink-strong mb-3">{g.title}</h4>
+                        <h3 class="font-bold text-ink-strong mb-3">{g.title}</h3>
                         <ul class="space-y-2 custom-bullets">
                             {g.items.map((i) => <li class="text-sm text-ink-muted">{i}</li>)}
                         </ul>
@@ -352,7 +356,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
          through, so the total and the jump button both need real weight. -->
     <div
         data-sticky
-        class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass rounded-t-card shadow-sheet px-5 pt-4 translate-y-full transition-transform"
+        class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass rounded-t-card shadow-sheet px-5 pt-4 translate-y-full invisible transition-[transform,visibility]"
         style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));"
     >
         <!-- Live miniature of the stacked bar: every control change is felt
@@ -378,6 +382,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
        in the legend instead. */
 
     .step-btn {
+        position: relative;
         width: 2.25rem;
         height: 2.25rem;
         display: flex;
@@ -394,9 +399,20 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
             border-color var(--dur-fast) var(--ease-out);
         touch-action: manipulation;
     }
-    .step-btn:hover:not(:disabled) {
-        border-color: rgb(var(--color-primary));
-        color: rgb(var(--color-primary));
+    /* A 44px target around the 36px button. */
+    .step-btn::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .step-btn:hover:not(:disabled) {
+            border-color: rgb(var(--color-primary));
+            color: rgb(var(--color-primary));
+        }
+    }
+    .step-btn:active:not(:disabled) {
+        background-color: var(--wash-strong);
     }
     .step-btn:disabled {
         opacity: 0.3;
@@ -443,7 +459,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
         font-weight: 500;
     }
     .opt-sub {
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
         color: rgb(var(--color-ink-muted));
         margin-top: 0.125rem;
         line-height: 1.4;
@@ -567,10 +583,6 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
         transition: flex-grow 0.45s var(--ease-out);
     }
 
-    details > summary::-webkit-details-marker {
-        display: none;
-    }
-
     @media (prefers-reduced-motion: reduce) {
         [data-sticky],
         .opt-body,
@@ -644,7 +656,16 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
         const stickyEl = document.querySelector<HTMLElement>("[data-sticky]")!;
         const stickyTotalEl = document.querySelector<HTMLElement>("[data-sticky-total]")!;
         const stickyBarEl = document.querySelector<HTMLElement>("[data-sticky-bar]")!;
+        const announceEl = $<HTMLElement>("[data-announce]")!;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        // One message per pause, so a run of stepper presses is not a run of
+        // totals.
+        let announceTimer = 0;
+        const announce = (message: string) => {
+            clearTimeout(announceTimer);
+            announceTimer = window.setTimeout(() => (announceEl.textContent = message), 600);
+        };
 
         // The total counts to its new value instead of snapping, so a stepper
         // press reads as cause and effect. It always lands on the exact figure.
@@ -658,6 +679,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
         function showTotal(to: number) {
             cancelAnimationFrame(totalFrame);
             const from = shownTotal;
+            if (from !== null && from !== to) announce(`${t.result.totalLabel}: ${fmt(to)}`);
             if (from === null || from === to || reduceMotion.matches) return paintTotal(to);
             const start = performance.now();
             const duration = 450;
@@ -843,7 +865,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                     .map(
                         (f) => `<div class="flex items-baseline gap-2 text-xs py-0.5">
                             <span class="flex-1 min-w-0 text-ink-muted">${t.items[f.labelKey]?.label ?? f.labelKey}</span>
-                            ${f.listValue > 0 ? `<s class="text-ink-muted/60 tabular-nums">${fmt(f.listValue)}</s>` : ""}
+                            ${f.listValue > 0 ? `<s class="text-ink-muted tabular-nums">${fmt(f.listValue)}</s>` : ""}
                             <span class="text-primary font-semibold tabular-nums">${fmt(0)}</span>
                         </div>`,
                     )
@@ -946,7 +968,13 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                 const step = Number(btn.dataset.step);
                 const next = (selection as any)[group][tier] + step;
                 (selection as any)[group][tier] = Math.max(0, next);
+                const focused = document.activeElement === btn;
                 render();
+                // At its limit the button disables itself, which would drop
+                // keyboard focus; hand it to the other half of the pair.
+                if (focused && btn.disabled) {
+                    $<HTMLButtonElement>(`[data-path="${btn.dataset.path}"][data-step="${-step}"]`)?.focus();
+                }
             });
         });
 
@@ -978,6 +1006,7 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
                 await navigator.clipboard.writeText(mailtoEl.dataset.summary || "");
                 const original = copyBtn.textContent;
                 copyBtn.textContent = t.cta.copied;
+                announce(t.cta.copied);
                 setTimeout(() => (copyBtn.textContent = original), 1800);
             } catch {
                 /* clipboard blocked — the mailto path still works */
@@ -1014,10 +1043,10 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
             // Once the reader is past the result, the bar has done its job and
             // would otherwise sit over the closing CTA and footer.
             const pastResult = panel.bottom <= 0;
-            stickyEl.classList.toggle(
-                "translate-y-full",
-                isDesktop || !started || panelInView || pastResult,
-            );
+            // `invisible` as well as out of view, or Tab still lands on it.
+            const away = isDesktop || !started || panelInView || pastResult;
+            stickyEl.classList.toggle("translate-y-full", away);
+            stickyEl.classList.toggle("invisible", away);
         }
         // Called directly rather than rAF-throttled: it is two reads and no
         // writes to layout, and a throttle latch that never clears would leave
@@ -1027,7 +1056,9 @@ const aiCfg = cfg.modules.find((m) => m.id === "aiReadiness")!;
         updateSticky();
         $<HTMLAnchorElement>("[data-sticky-jump]")?.addEventListener("click", (e) => {
             e.preventDefault();
-            resultPanel?.scrollIntoView({ behavior: "smooth", block: "center" });
+            // Focus follows the jump: the bar it came from is about to hide.
+            resultPanel?.focus({ preventScroll: true });
+            resultPanel?.scrollIntoView({ block: "center" });
         });
 
         render();

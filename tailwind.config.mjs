@@ -18,6 +18,9 @@ const step = (name) => [
 /** @type {import('tailwindcss').Config} */
 export default {
     content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
+    // `hover:` only answers a real pointer. A touch screen keeps the hover
+    // state on whatever was tapped last, so a tapped link stayed lit.
+    future: { hoverOnlyWhenSupported: true },
     theme: {
         // The palette is replaced, not extended: only token colours exist, so
         // an off-system class like `text-gray-300` simply does not compile.

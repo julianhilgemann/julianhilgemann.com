@@ -13,9 +13,10 @@
 // the figure from another plan, replace those two constants: every
 // coordinate, label and step of the animation follows from them.
 //
-// Two layouts of the same drawing: wide (lg+, titles in a gutter on the left)
-// and narrow (phones and iPad portrait, titles above each band, shorter
-// labels). The markup is the static end state, with every bar filled and the
+// Two layouts of the same drawing: wide (xl+, titles in a gutter on the left)
+// and narrow (phones and tablets, titles above each band, shorter labels).
+// The wide one needs the full content column: at lg it scaled down until its
+// labels were 8px tall. The markup is the static end state, with every bar filled and the
 // whole curve drawn: what reduced-motion and no-JS visitors see.
 // src/scripts/ladder-diagram.ts builds it in on scroll and then plays the
 // plan through, month by month.
@@ -84,7 +85,7 @@ const layouts: Layout[] = [
         id: "wide",
         w: 1050,
         h: 392,
-        class: "hidden lg:block w-full h-auto",
+        class: "hidden xl:block w-full h-auto",
         x0: 150,
         mw: 25,
         rows: { y: 20, pitch: 30, h: 22 },
@@ -99,9 +100,9 @@ const layouts: Layout[] = [
         id: "narrow",
         w: 360,
         h: 496,
-        // Sized by height as well as width below lg: the figure has to share a
+        // Sized by height as well as width below xl: the figure has to share a
         // phone screen with nothing else, but must not outgrow it.
-        class: "lg:hidden block mx-auto w-full max-w-[440px] h-auto max-h-[64svh]",
+        class: "xl:hidden block mx-auto w-full max-w-[440px] h-auto max-h-[64svh]",
         x0: 16,
         mw: 10,
         rows: { y: 58, pitch: 36, h: 26 },
@@ -383,7 +384,7 @@ const PACKETS = 6;
         stroke-width: 1.5;
     }
     .lad-zone-label {
-        font-size: 11.5px;
+        font-size: 12px;
         fill: rgb(var(--color-ink-faint));
     }
 
@@ -466,7 +467,7 @@ const PACKETS = 6;
     }
     .lad-amount {
         font-family: var(--font-mono);
-        font-size: 11.5px;
+        font-size: 12px;
         fill: rgb(var(--color-ink-muted));
     }
 
@@ -479,14 +480,14 @@ const PACKETS = 6;
     }
     .lad-flag-lead {
         font-weight: 700;
-        letter-spacing: 1.2px;
+        letter-spacing: 0.5px;
         fill: rgb(var(--color-ink-muted));
     }
     .lad-flag-lead-wide {
-        font-size: 10.5px;
+        font-size: 12px;
     }
     .lad-flag-lead-narrow {
-        font-size: 11px;
+        font-size: 12.5px;
     }
     .lad-flag-month {
         font-weight: 700;
@@ -519,7 +520,7 @@ const PACKETS = 6;
         font-variant-numeric: tabular-nums;
     }
     .lad-pill-text-wide {
-        font-size: 11.5px;
+        font-size: 12px;
     }
     .lad-pill-text-narrow {
         font-size: 12.5px;
