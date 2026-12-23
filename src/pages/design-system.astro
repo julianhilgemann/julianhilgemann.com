@@ -15,7 +15,7 @@ import { color, alpha, viz, gradientSheet, type, space, layout, radius, motion, 
 const colorGroups = [
     {
         title: "Surfaces",
-        note: "The page, then the opaque layers above it. Glass is the background at 70% with a blur.",
+        note: "The page, then the opaque layers above it. Glass is the background at 75% with a blur.",
         items: [
             { name: "background", cls: "bg-background", value: color.background },
             { name: "surface", cls: "bg-surface", value: color.surface },
@@ -106,7 +106,6 @@ const vizItems = Object.entries(viz);
     <!-- ── Intro ── -->
     <section class="pb-section">
         <div class="page-container">
-            <p class="eyebrow mb-6">julianhilgemann.com</p>
             <h1 class="text-h1 text-ink-strong mb-8">Design system</h1>
             <p class="text-lead text-ink max-w-measure">
                 Every value on the site starts in one file,
@@ -254,12 +253,24 @@ const vizItems = Object.entries(viz);
                 <li class="py-6 grid gap-3 md:grid-cols-[12rem_1fr] md:items-baseline">
                     <div>
                         <code class="font-mono text-sm text-primary">.eyebrow</code>
-                        <span class="block text-xs text-ink-faint mt-1">Labels above a title</span>
+                        <span class="block text-xs text-ink-faint mt-1">A position in a sequence: a Story chapter, a stop on the timeline, a stage</span>
                     </div>
                     <div class="space-y-3">
                         <p class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-rule"></span>Structure</p>
                         <p class="eyebrow tone-info"><span class="eyebrow-num">04</span><span class="eyebrow-rule"></span>Structure, in .tone-info</p>
                         <p class="eyebrow eyebrow-tone tone-info">Measurement (.eyebrow-tone)</p>
+                    </div>
+                </li>
+                <li class="py-6 grid gap-3 md:grid-cols-[12rem_1fr] md:items-baseline">
+                    <div>
+                        <code class="font-mono text-sm text-primary">.meta</code>
+                        <span class="block text-xs text-ink-faint mt-1">Facts under a title: category, date, place</span>
+                    </div>
+                    <div>
+                        <p class="text-h3 text-ink-strong">FX Macro Data Platform</p>
+                        <p class="meta mt-1">Point-in-time data platform<span class="meta-sep" aria-hidden="true"></span>In development</p>
+                        <p class="text-h3 text-ink-strong mt-5">Interactive Yield Curve Heatmap</p>
+                        <p class="meta tone-info mt-1"><span class="meta-sep" aria-hidden="true"></span>Measurement</p>
                     </div>
                 </li>
             </ul>
@@ -326,12 +337,18 @@ const vizItems = Object.entries(viz);
                         <a href="#" class="btn btn-primary btn-lg">Large</a>
                         <a href="#" class="btn btn-primary orbit-ring">With .orbit-ring</a>
                     </div>
+                    <div class="mt-5 flex flex-wrap items-center gap-4">
+                        <button type="button" class="btn btn-primary" disabled>Disabled</button>
+                        <button type="button" class="btn btn-solid" disabled>Solid, disabled</button>
+                    </div>
                     <p class="mt-6 text-sm text-ink-muted">
                         <code class="font-mono text-ink">.btn</code> plus <code class="font-mono text-ink">.btn-primary</code> (the
                         orange edge of the main action), <code class="font-mono text-ink">.btn-solid</code> (the one
                         transactional step), <code class="font-mono text-ink">.btn-sm</code> / <code class="font-mono text-ink">.btn-lg</code>.
                         Padding {button.padY} × {button.padX}, radius pill. The contact button carries
-                        <code class="font-mono text-ink">.orbit-ring</code>; one per screen.
+                        <code class="font-mono text-ink">.orbit-ring</code>; one per screen. Every variant
+                        looks the same when <code class="font-mono text-ink">disabled</code> (on a link:
+                        <code class="font-mono text-ink">aria-disabled="true"</code>).
                     </p>
                 </div>
 
@@ -387,6 +404,9 @@ const vizItems = Object.entries(viz);
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><rect x="7" y="12" width="3" height="6" rx="1"></rect><rect x="12.5" y="8" width="3" height="10" rx="1"></rect><rect x="18" y="4.5" width="3" height="13.5" rx="1"></rect></svg>
                         </span>
                         <button type="button" class="icon-btn" aria-label="Close (example)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                        </button>
+                        <button type="button" class="icon-btn" aria-label="Close (disabled example)" disabled>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
                         </button>
                     </div>
