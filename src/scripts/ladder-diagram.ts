@@ -51,7 +51,7 @@ type Point = { x: number; y: number };
 export function initLadderDiagram() {
     const root = document.querySelector<HTMLElement>("[data-ladder]");
     if (!root) return;
-    gsap.matchMedia().add({ wide: "(min-width: 1024px)", narrow: "(max-width: 1023.98px)" }, (context) => {
+    gsap.matchMedia().add({ wide: "(min-width: 1280px)", narrow: "(max-width: 1279.98px)" }, (context) => {
         const wide = Boolean(context.conditions?.wide);
         const svg = root.querySelector<SVGSVGElement>(`[data-layout="${wide ? "wide" : "narrow"}"]`);
         if (!svg) return;
