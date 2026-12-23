@@ -19,7 +19,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: rgb(var(--color-background));
     color: rgb(var(--color-ink));
   }
@@ -31,6 +30,13 @@
   ::selection {
     background-color: rgb(var(--color-primary) / 0.35);
     color: rgb(var(--color-ink-strong));
+  }
+
+  /* A jump to a section glides, unless the reader asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* One focus ring for everything a keyboard can reach. */
@@ -192,7 +198,7 @@ body::before {
   content: counter(work, decimal-leading-zero);
 }
 
-/* Timeline rail dots; work.ts lights them as the reader reaches each entry. */
+/* Timeline rail dots; timeline.ts lights them as the reader reaches each entry. */
 .timeline-dot {
   position: absolute;
   left: 0;
@@ -210,7 +216,7 @@ body::before {
 .timeline-dot.is-lit {
   background: rgb(var(--color-primary));
   border-color: rgb(var(--color-primary));
-  box-shadow: 0 0 0 6px rgb(var(--color-primary) / 0.12), 0 0 18px rgb(var(--color-primary) / 0.5);
+  box-shadow: 0 0 0 6px rgb(var(--color-primary) / 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
