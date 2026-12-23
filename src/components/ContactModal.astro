@@ -4,6 +4,7 @@
 
 <dialog
     id="contact-modal"
+    aria-labelledby="contact-modal-title"
     class="bg-transparent p-0 m-auto max-w-lg w-[90%]"
 >
     <div
@@ -12,8 +13,9 @@
         <!-- Close Button -->
         <button
             id="close-modal"
+            type="button"
             class="icon-btn absolute top-4 right-4"
-            aria-label="Close modal"
+            aria-label="Close"
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +35,7 @@
 
         <!-- Content -->
         <div class="text-center">
-            <h2 class="text-3xl font-bold tracking-tight mb-4 text-ink-strong">Let's Connect</h2>
+            <h2 id="contact-modal-title" class="text-3xl font-bold tracking-tight mb-4 text-ink-strong">Let's Connect</h2>
             <p class="text-ink-muted mb-8 text-lg leading-relaxed">
                 Ready to transform your data into actionable decisions? I'm
                 currently accepting new projects. <br />Drop me a line and let's

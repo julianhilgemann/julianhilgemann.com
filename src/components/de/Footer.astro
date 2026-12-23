@@ -8,14 +8,14 @@ const year = new Date().getFullYear();
     <div class="flex flex-col md:flex-row justify-between items-center gap-6">
         <!-- Row 1: Social Icons & Language -->
         <div
-            class="flex gap-4 order-1 md:flex-1 md:justify-start w-full justify-center"
+            class="flex gap-5 order-1 md:flex-1 md:justify-start w-full justify-center"
         >
             <!-- Social Icons from assets -->
             <a
                 href="https://linkedin.com/in/julian-hilgemann"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-ink-muted hover:text-primary transition-colors"
+                class="p-2.5 -m-2.5 text-ink-muted hover:text-primary transition-colors"
             >
                 <span class="sr-only">LinkedIn</span>
                 <!-- Inline SVG for hover color to work -->
@@ -44,7 +44,7 @@ const year = new Date().getFullYear();
                 href="https://github.com/julianhilgemann"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-ink-muted hover:text-primary transition-colors"
+                class="p-2.5 -m-2.5 text-ink-muted hover:text-primary transition-colors"
             >
                 <!-- check if github.svg exists, otherwise text -->
                 <span class="sr-only">GitHub</span>
@@ -64,25 +64,26 @@ const year = new Date().getFullYear();
         >
             <a
                 href="/de/impressum"
-                class="hover:text-primary hover:underline underline-offset-4 transition-colors"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 transition-colors"
                 >Impressum</a
             >
             <a
                 href="/de/datenschutz"
-                class="hover:text-primary hover:underline underline-offset-4 transition-colors"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 transition-colors"
                 >Datenschutz</a
             >
             <button
                 type="button"
                 onclick="window.klaro && window.klaro.show()"
-                class="hover:text-primary hover:underline underline-offset-4 cursor-pointer transition-colors"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
                 Cookies
             </button>
-            <a
-                href="#"
-                class="hover:text-primary hover:underline underline-offset-4 js-open-contact transition-colors"
-                data-location="footer-link">Kontakt</a
+            <button
+                type="button"
+                aria-haspopup="dialog"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 js-open-contact transition-colors"
+                data-location="footer-link">Kontakt</button
             >
         </div>
 
