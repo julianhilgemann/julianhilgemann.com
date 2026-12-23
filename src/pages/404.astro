@@ -7,37 +7,33 @@ import Layout from "../layouts/Layout.astro";
         <section
             class="flex flex-col items-center justify-center relative overflow-hidden text-center px-4"
         >
-            <!-- Background Blobs -->
+            <!-- A glow behind the figure. A gradient that reaches zero at the
+                 section's own edges, so it never ends in a visible box. -->
             <div
-                class="absolute inset-0 overflow-hidden pointer-events-none -z-10"
+                class="absolute inset-0 pointer-events-none -z-10"
+                style="background: radial-gradient(closest-side, rgb(var(--color-primary) / 0.08), transparent);"
             >
-                <div
-                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] opacity-40 animate-blob"
-                >
-                </div>
             </div>
 
-            <!-- Massive 404: Scaled to fit viewport width OR height. A faint
-                 backdrop in the ink and accent colours; on the light page an
-                 overlay blend washed it out entirely. -->
-            <h1
-                class="font-bold tracking-tight leading-none select-none text-contrast/[0.08]"
+            <!-- Massive 404: Scaled to fit viewport width OR height. The
+                 tab title says "404" too and the heading below says what
+                 happened, so assistive technology skips it. -->
+            <div
+                aria-hidden="true"
+                class="font-bold tracking-tight leading-none select-none text-ink-faint"
                 style="font-size: min(30vw, 40vh);"
             >
-                4<span
-                    class="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-primary/20 to-primary-glow/20"
-                    >0</span
-                >4
-            </h1>
+                4<span class="text-primary">0</span>4
+            </div>
 
             <div
-                class="relative z-10 -mt-[4vh] card mx-auto max-w-[90vw] md:max-w-lg"
+                class="relative z-10 -mt-[min(4vh,3vw)] card mx-auto max-w-[90vw] md:max-w-lg"
             >
-                <h2
+                <h1
                     class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-ink-strong"
                 >
                     This page wasn't sampled.
-                </h2>
+                </h1>
 
                 <p
                     class="text-base md:text-lg text-ink-muted mb-8 leading-relaxed"
@@ -56,23 +52,3 @@ import Layout from "../layouts/Layout.astro";
         </section>
     </div>
 </Layout>
-
-<style>
-    @keyframes blob {
-        0% {
-            transform: translate(-50%, -50%) scale(1);
-        }
-        33% {
-            transform: translate(-45%, -55%) scale(1.1);
-        }
-        66% {
-            transform: translate(-55%, -45%) scale(0.9);
-        }
-        100% {
-            transform: translate(-50%, -50%) scale(1);
-        }
-    }
-    .animate-blob {
-        animation: blob 15s infinite ease-in-out;
-    }
-</style>
