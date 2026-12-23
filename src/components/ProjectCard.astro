@@ -1,6 +1,8 @@
 ---
+import { imageAttrs } from "../lib/images.mjs";
+
 // One project on /projects: the homepage's "Selected work" tile (image,
-// label, title, a sentence) plus where it leads. The first link is the
+// title, category, a sentence) plus where it leads. The first link is the
 // card's own destination, so the whole card answers a click; a second one
 // (the repository next to a live app, say) sits beside it, above that.
 //
@@ -32,18 +34,21 @@ const { title, category, description, image, links, featured = false } = Astro.p
         ]}
     >
         <img
-            src={image}
+            {...imageAttrs(image)}
+            sizes={featured
+                ? "(min-width: 1280px) 32rem, (min-width: 1024px) 46vw, calc(100vw - 4rem)"
+                : "(min-width: 1280px) 32rem, (min-width: 640px) 46vw, calc(100vw - 4rem)"}
             alt=""
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-slow"
+            class="w-full h-full object-cover [@media(hover:hover)]:opacity-70 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-slow"
         />
     </span>
 
     <div class:list={["flex flex-col flex-1 p-card", featured && "lg:p-10"]}>
-        <p class="eyebrow eyebrow-tone">{category}</p>
-        <h3 class="text-h3 text-ink-strong mt-3 mb-2">{title}</h3>
-        <p class="text-ink-muted leading-relaxed">{description}</p>
+        <h2 class="text-h3 text-ink-strong">{title}</h2>
+        <p class="meta mt-1">{category}</p>
+        <p class="mt-3 text-ink-muted leading-relaxed">{description}</p>
 
         <p class="project-links">
             {
@@ -95,9 +100,16 @@ const { title, category, description, image, links, featured = false } = Astro.p
         transition: color var(--dur-fast) var(--ease-out);
     }
 
-    .project-link:hover,
     .project-link.is-primary {
         color: rgb(var(--color-ink));
+    }
+
+    /* Beside a link that covers the whole card, a near miss opens the wrong
+       page: the target reaches past the text to 44px. */
+    .project-link:not(.is-primary)::before {
+        content: "";
+        position: absolute;
+        inset: -0.6875rem -0.625rem;
     }
 
     /* The first link covers the whole card; the others sit above it. */
@@ -115,12 +127,11 @@ const { title, category, description, image, links, featured = false } = Astro.p
         transition: translate var(--dur-base) var(--ease-out);
     }
 
-    .project-link:hover .project-link-arrow,
-    .group:hover .is-primary .project-link-arrow {
-        translate: 2px -2px;
-    }
-
     @media (hover: hover) and (pointer: fine) {
+        .project-link:hover .project-link-arrow,
+        .group:hover .is-primary .project-link-arrow {
+            translate: 2px -2px;
+        }
         .group:hover .project-link.is-primary {
             color: rgb(var(--tone));
         }
