@@ -155,8 +155,19 @@ function initSpotlights() {
 }
 
 function initReveals() {
+    // Hidden by opacity alone, not autoAlpha: `visibility: hidden` would take
+    // everything below the fold out of the tab order and away from screen
+    // readers. Tabbing to a hidden link scrolls it in, which reveals it; one
+    // already on screen but below the reveal line would not scroll, so it is
+    // brought to the middle.
+    document.addEventListener("focusin", ({ target }) => {
+        if (!(target instanceof HTMLElement) || !target.closest("[data-reveal], [data-reveal-stagger], [data-reveal-batch]")) return;
+        const { top } = target.getBoundingClientRect();
+        if (top > innerHeight * 0.8 && target.matches(":focus-visible")) target.scrollIntoView({ block: "center" });
+    });
+
     document.querySelectorAll<HTMLElement>("[data-reveal-lines]").forEach((el) => {
-        gsap.set(el, { autoAlpha: 0 });
+        gsap.set(el, { opacity: 0 });
         // Split on entry, not up front — a split made at load would be stale
         // (and clip) if the viewport changed before the reader got here.
         ScrollTrigger.create({
@@ -169,7 +180,7 @@ function initReveals() {
 
     document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.from(el, {
-            autoAlpha: 0,
+            opacity: 0,
             y: REVEAL.y,
             duration: REVEAL.duration,
             ease: REVEAL.ease,
@@ -179,18 +190,18 @@ function initReveals() {
 
     document.querySelectorAll<HTMLElement>("[data-reveal-batch]").forEach((el) => {
         const items = Array.from(el.children) as HTMLElement[];
-        gsap.set(items, { autoAlpha: 0, y: REVEAL.yLarge });
+        gsap.set(items, { opacity: 0, y: REVEAL.yLarge });
         ScrollTrigger.batch(items, {
             start: "top 90%",
             once: true,
             onEnter: (batch) =>
                 gsap.to(batch, {
-                    autoAlpha: 1,
+                    opacity: 1,
                     y: 0,
                     duration: REVEAL.duration,
                     stagger: REVEAL.stagger,
                     ease: REVEAL.ease,
-                    clearProps: "transform,opacity,visibility",
+                    clearProps: "transform,opacity",
                 }),
         });
     });
@@ -212,13 +223,13 @@ function initReveals() {
 
     document.querySelectorAll<HTMLElement>("[data-reveal-stagger]").forEach((el) => {
         gsap.from(el.children, {
-            autoAlpha: 0,
+            opacity: 0,
             y: REVEAL.y,
             duration: REVEAL.duration,
             stagger: REVEAL.stagger,
             ease: REVEAL.ease,
             // Hand the children back to CSS so their hover transitions work.
-            clearProps: "transform,opacity,visibility",
+            clearProps: "transform,opacity",
             scrollTrigger: { trigger: el, start: "top 85%", once: true },
         });
     });
